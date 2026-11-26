@@ -88,19 +88,17 @@ Business-ready dimensional models, partitioned fact tables and a centralized fin
 
 
 
+
+
 \## Data Lineage
 
 
 
-The following dbt lineage graph illustrates the
-
-end-to-end dependencies across the Bronze, Silver
-
-and Gold layers of the data warehouse.
+The following dbt lineage graph illustrates the end-to-end dependencies across the Bronze, Silver and Gold layers of the data warehouse.
 
 
 
-!\[dbt Data Lineage](images/dbt\_lineage.png)
+!\[dbt Data Lineage](./images/dbt\_lineage.png)
 
 
 
