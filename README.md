@@ -1,8 +1,8 @@
-\# Laundry Analytics Platform
+# Laundry Analytics Platform
 
 
 
-\## Project Overview
+## Project Overview
 
 
 
@@ -14,19 +14,19 @@ The project demonstrates a scalable approach to data warehouse ownership, financ
 
 
 
-\## Business Scope
+## Business Scope
 
 
 
-\- 2 laundry stores
+- 2 laundry stores
 
-\- 2 operating companies
+- 2 operating companies
 
-\- 4 customers
+- 4 customers
 
-\- POS and accounting source systems
+- POS and accounting source systems
 
-\- Revenue, operating costs, profit and margin reporting
+- Revenue, operating costs, profit and margin reporting
 
 
 
@@ -34,29 +34,29 @@ All source data is synthetic.
 
 
 
-\## Technology Stack
+## Technology Stack
 
 
 
-\- Google Cloud Platform
+- Google Cloud Platform
 
-\- Google Cloud Storage
+- Google Cloud Storage
 
-\- Google BigQuery
+- Google BigQuery
 
-\- Python
+- Python
 
-\- dbt Core
+- dbt Core
 
-\- GoogleSQL
+- GoogleSQL
 
-\- Git
+- Git
 
-\- PowerShell
+- PowerShell
 
 
 
-\## Data Architecture
+## Data Architecture
 
 
 
@@ -64,7 +64,7 @@ CSV Sources → Python Ingestion → Google Cloud Storage → BigQuery Bronze �
 
 
 
-\### Bronze Layer
+### Bronze Layer
 
 
 
@@ -72,7 +72,7 @@ Raw source data with explicit schemas, ingestion timestamps, source file referen
 
 
 
-\### Silver Layer
+### Silver Layer
 
 
 
@@ -80,7 +80,7 @@ Data type enforcement, standardization, deduplication and data integrity validat
 
 
 
-\### Gold Layer
+### Gold Layer
 
 
 
@@ -90,7 +90,7 @@ Business-ready dimensional models, partitioned fact tables and a centralized fin
 
 
 
-\## Data Lineage
+## Data Lineage
 
 
 
@@ -98,7 +98,7 @@ The following dbt lineage graph illustrates the end-to-end dependencies across t
 
 
 
-!\[dbt Data Lineage](./images/dbt\_lineage.png)
+![dbt Data Lineage](./images/dbt_lineage.png)
 
 
 
@@ -106,57 +106,57 @@ The dependency graph provides:
 
 
 
-\- End-to-end data traceability.
+- End-to-end data traceability.
 
-\- Automated dependency resolution.
+- Automated dependency resolution.
 
-\- Impact analysis for model changes.
+- Impact analysis for model changes.
 
-\- Transparent transformation logic.
+- Transparent transformation logic.
 
-\- Visibility across all Medallion layers.
-
-
-
-\## Key Engineering Capabilities
+- Visibility across all Medallion layers.
 
 
 
-\- Configuration-driven ingestion
-
-\- Raw file preservation
-
-\- Idempotent Bronze full-refresh loads
-
-\- Explicit schema validation
-
-\- Incremental MERGE transformations
-
-\- Historical transaction corrections
-
-\- Partitioning and clustering
-
-\- Automated data quality tests
-
-\- Financial reconciliation
-
-\- Source freshness monitoring
-
-\- Data lineage and documentation
-
-\- Query consumption monitoring
-
-\- Sequential pipeline orchestration
-
-\- Git version control
+## Key Engineering Capabilities
 
 
 
-\## Financial Data Mart
+- Configuration-driven ingestion
+
+- Raw file preservation
+
+- Idempotent Bronze full-refresh loads
+
+- Explicit schema validation
+
+- Incremental MERGE transformations
+
+- Historical transaction corrections
+
+- Partitioning and clustering
+
+- Automated data quality tests
+
+- Financial reconciliation
+
+- Source freshness monitoring
+
+- Data lineage and documentation
+
+- Query consumption monitoring
+
+- Sequential pipeline orchestration
+
+- Git version control
 
 
 
-The mart\_store\_performance model provides one record per store per business date.
+## Financial Data Mart
+
+
+
+The mart_store_performance model provides one record per store per business date.
 
 
 
@@ -178,7 +178,7 @@ Margin is non-additive and must be recalculated using aggregated revenue and pro
 
 
 
-\## Expected Financial Results
+## Expected Financial Results
 
 
 
@@ -196,7 +196,7 @@ Margin is non-additive and must be recalculated using aggregated revenue and pro
 
 
 
-\## Data Quality
+## Data Quality
 
 
 
@@ -208,15 +208,15 @@ A deliberately introduced referential integrity failure demonstrates automated e
 
 
 
-\## Pipeline Execution
+## Pipeline Execution
 
 
 
-Execute run\_pipeline.ps1 from PowerShell after configuring GCP credentials, the project identifier, the storage bucket and the dbt profile.
+Execute run_pipeline.ps1 from PowerShell after configuring GCP credentials, the project identifier, the storage bucket and the dbt profile.
 
 
 
-\## Documentation
+## Documentation
 
 
 
@@ -228,7 +228,7 @@ Generate documentation using dbt docs generate and launch the local site using d
 
 
 
-\## Production Considerations
+## Production Considerations
 
 
 
@@ -240,7 +240,7 @@ Power BI visualization development is outside the project scope.
 
 
 
-\## Conclusion
+## Conclusion
 
 
 
