@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+profiles.yml
+dbt_laundry/target/
+dbt_laundry/logs/
+dbt_laundry/dbt_packages/

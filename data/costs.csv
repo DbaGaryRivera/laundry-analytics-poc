@@ -1,0 +1,5 @@
+cost_id,cost_date,store_id,category,amount
+1,2026-11-01,1,Utilities,80
+2,2026-11-01,2,Utilities,150
+3,2026-11-02,1,Labor,120
+4,2026-11-02,2,Labor,250

@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: laundry-analytics-poc
+    schema: bronze
+    description: Raw POS and accounting source data.
+
+    config:
+      loaded_at_field: _ingested_at
+      freshness:
+        warn_after:
+          count: 24
+          period: hour
+        error_after:
+          count: 48
+          period: hour
+
+    tables:
+      - name: raw_stores
+        description: Store master data.
+
+      - name: raw_customers
+        description: Customer master data.
+
+      - name: raw_sales
+        description: Raw sales transactions.
+
+      - name: raw_costs
+        description: Raw operating costs.

@@ -1,0 +1,111 @@
+version: 2
+
+models:
+  - name: dim_store
+    description: Conformed store dimension.
+    columns:
+      - name: store_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_customer
+    description: Customer dimension.
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_sales
+    description: Incremental sales transaction fact.
+    columns:
+      - name: sale_id
+        data_tests:
+          - unique
+          - not_null
+      - name: revenue_amount
+        data_tests:
+          - not_null
+      - name: store_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_store')
+                field: store_id
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_id
+
+  - name: fact_costs
+    description: Store operating cost fact.
+    columns:
+      - name: cost_id
+        data_tests:
+          - unique
+          - not_null
+      - name: cost_amount
+        data_tests:
+          - not_null
+      - name: store_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_store')
+                field: store_id
+
+  - name: mart_store_performance
+    description: >
+      Daily financial performance by store.
+      Grain: one row per store per business date.
+      Official source for revenue, costs, profit
+      and margin reporting within this POC.
+
+    columns:
+      - name: store_id
+        description: Unique store identifier.
+        data_tests:
+          - not_null
+
+      - name: business_date
+        description: Date of financial activity.
+        data_tests:
+          - not_null
+
+      - name: store_name
+        description: Commercial name of the store.
+
+      - name: company
+        description: Company operating the store.
+
+      - name: revenue
+        description: >
+          Total sales revenue in USD.
+          Additive across stores and dates.
+        data_tests:
+          - not_null
+
+      - name: costs
+        description: >
+          Total recorded operating costs in USD.
+          Additive across stores and dates.
+        data_tests:
+          - not_null
+
+      - name: profit
+        description: >
+          Revenue minus recorded operating costs.
+          Does not represent audited net income.
+        data_tests:
+          - not_null
+
+      - name: margin_pct
+        description: >
+          Profit divided by revenue multiplied by 100.
+          Non-additive metric.
+          Never sum or average this column.
+          Recalculate using aggregated profit and revenue.
+          Returns NULL when revenue is zero.

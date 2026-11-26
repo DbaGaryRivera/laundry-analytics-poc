@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: stg_stores
+    description: Standardized store master data.
+    columns:
+      - name: store_id
+        data_tests:
+          - unique
+          - not_null
+      - name: store_name
+        data_tests:
+          - not_null
+      - name: company
+        data_tests:
+          - not_null
+
+  - name: stg_customers
+    description: Standardized customer master data.
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+      - name: store_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_stores')
+                field: store_id
+
+  - name: stg_sales
+    description: Standardized sales transactions.
+    columns:
+      - name: sale_id
+        data_tests:
+          - unique
+          - not_null
+      - name: sale_date
+        data_tests:
+          - not_null
+      - name: store_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_stores')
+                field: store_id
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+      - name: amount
+        data_tests:
+          - not_null
+
+  - name: stg_costs
+    description: Standardized operating costs.
+    columns:
+      - name: cost_id
+        data_tests:
+          - unique
+          - not_null
+      - name: cost_date
+        data_tests:
+          - not_null
+      - name: store_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_stores')
+                field: store_id
+      - name: amount
+        data_tests:
+          - not_null
