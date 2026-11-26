@@ -207,6 +207,14 @@ The framework validates uniqueness, completeness, referential integrity, financi
 A deliberately introduced referential integrity failure demonstrates automated error detection.
 
 
+### Automated Data Quality Results
+
+
+The following execution demonstrates successful model
+materialization and automated data quality validation.
+
+![dbt Build Results](./images/dbt_build.png)
+
 
 ## Pipeline Execution
 
